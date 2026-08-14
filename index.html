@@ -92,6 +92,29 @@
   .tl-result{margin:8px 26px 24px;background:linear-gradient(135deg,#e6f6ee,#e2f6fb);border:1px solid #bfe6cf;
     border-radius:12px;padding:15px 18px}
   .tl-result b{color:var(--hy)}
+  /* gantt */
+  .gantt{padding:20px 24px 6px}
+  .g-legend{display:flex;gap:18px;font-size:11.5px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap;align-items:center}
+  .g-legend .lg{display:inline-flex;align-items:center;gap:6px}
+  .g-sw{width:22px;height:11px;border-radius:3px;display:inline-block}
+  .g-row{display:flex;align-items:center;min-height:34px}
+  .g-lab{width:270px;flex:none;font-size:12px;padding:6px 12px 6px 0;line-height:1.25}
+  .g-lab .gi{display:inline-flex;width:19px;height:19px;border-radius:50%;background:var(--hy);color:#fff;font-size:10.5px;font-weight:800;align-items:center;justify-content:center;margin-right:7px;vertical-align:middle}
+  .g-lab.done .gi{background:var(--ok)}
+  .g-track{position:relative;flex:1;height:26px;border-left:1px solid var(--line);
+    background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:28% 100%}
+  .g-bar{position:absolute;top:3px;height:20px;border-radius:6px;display:flex;align-items:center;padding:0 8px;
+    font-size:10.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;box-shadow:0 1px 3px rgba(0,20,60,.15)}
+  .g-bar.done{background:linear-gradient(90deg,var(--ok),#2bb673)}
+  .g-bar.plan{background:linear-gradient(90deg,var(--hy),var(--hy2))}
+  .g-hoje{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad);z-index:3}
+  .g-axis{position:relative;flex:1;height:20px;font-size:10.5px;color:var(--muted)}
+  .g-axis span{position:absolute;transform:translateX(-2px);font-weight:600}
+  .g-axis .hj{color:var(--bad);font-weight:800}
+  .g-status{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:1px 7px;border-radius:5px;margin-left:8px;vertical-align:middle}
+  .g-status.done{background:#e6f6ee;color:var(--ok)} .g-status.plan{background:#eef4fb;color:var(--hy)}
+  .tl-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:2px 8px;border-radius:6px}
+  .tl-badge.done{background:#e6f6ee;color:var(--ok)} .tl-badge.plan{background:#eef4fb;color:var(--hy)}
   /* modal KYC */
   .modal-ov{position:fixed;inset:0;background:rgba(6,20,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .modal-ov.show{display:flex}
@@ -110,6 +133,45 @@
   .btn-back{padding:8px 16px;background:var(--hy);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px}
   .btn-back:hover{background:#00224a}
   .pill.clk{cursor:pointer} .pill.clk:hover{filter:brightness(.96);text-decoration:underline}
+  /* fluxo da reserva */
+  .fl-wrap{padding:20px 22px}
+  .fl-gate{background:#f7fafd;border:1px solid var(--line);border-left:5px solid var(--hy);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+  .fl-gate h3{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--hy);margin-bottom:10px}
+  .fl-req{display:flex;gap:10px;flex-wrap:wrap}
+  .fl-rq{flex:1;min-width:180px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+  .fl-rq .n{position:absolute;top:-9px;left:11px;width:20px;height:20px;border-radius:50%;background:var(--hy);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .fl-rq b{display:block;font-size:12.5px;margin:5px 0 2px;color:var(--hy)} .fl-rq span{font-size:11px;color:var(--muted)}
+  .fl-gate .eqline{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px}
+  .fl-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:900px){.fl-cols{grid-template-columns:1fr}}
+  .fl-lane{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .fl-lh{padding:13px 18px;color:#fff;display:flex;align-items:center;gap:10px}
+  .fl-lh .ico{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .fl-lh .tt{font-weight:800;font-size:15px} .fl-lh .ds{font-size:11px;opacity:.85}
+  .fl-lane.buyer .fl-lh{background:linear-gradient(135deg,#00728f,#00aad2)}
+  .fl-lane.dealer .fl-lh{background:linear-gradient(135deg,#5b3fbf,#8b6fe0)}
+  .fl-body{padding:18px 20px}
+  .fl-node{border-radius:10px;padding:10px 13px 10px 42px;position:relative;border:1px solid var(--line);background:#fbfdff}
+  .fl-node .num{position:absolute;left:11px;top:10px;width:21px;height:21px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .buyer .fl-node .num{background:#00728f} .dealer .fl-node .num{background:#5b3fbf}
+  .fl-node .tt{font-weight:700;font-size:12.5px} .fl-node .ds{font-size:11.3px;color:var(--muted);margin-top:2px}
+  .fl-node.pay{background:#eafaf0;border-color:#bfe6cf} .fl-node.pay .tt{color:var(--ok)}
+  .fl-node.mail{background:#e9f6fb;border-color:#bfe3ef}
+  .fl-node .rule{display:inline-block;margin-top:5px;font-size:10px;font-weight:700;background:#eef4fb;color:var(--hy);padding:2px 7px;border-radius:5px}
+  .fl-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;padding:7px 15px;border-radius:22px}
+  .fl-pill.start{background:var(--hy);color:#fff} .fl-pill.endr{background:var(--bad);color:#fff}
+  .fl-c{text-align:center}
+  .fl-conn{height:20px;position:relative}
+  .fl-conn::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line);transform:translateX(-50%)}
+  .fl-conn::after{content:'';position:absolute;left:50%;bottom:2px;width:8px;height:8px;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+  .fl-dec{background:#fff6e5;border:1.5px solid var(--amber);border-radius:10px;padding:10px 13px;text-align:center}
+  .fl-dec .q{font-weight:800;font-size:12px;color:#8a6400}
+  .fl-br{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .fl-b{border-radius:10px;padding:9px 11px;font-size:11.5px}
+  .fl-b.yes{background:#eafaf0;border:1px solid #bfe6cf} .fl-b.no{background:#fdeef0;border:1px solid #f3c4c9}
+  .fl-b .lbl{font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+  .fl-b.yes .lbl{color:var(--ok)} .fl-b.no .lbl{color:var(--bad)} .fl-b .ds{color:var(--muted);font-size:11px}
+  .fl-refund .fl-node{background:#fdf6f0;border-color:#f0d9c4} .fl-refund .fl-node .num{background:var(--bad)}
   footer{margin-top:26px;font-size:11px;color:var(--muted);text-align:center}
   @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
@@ -136,6 +198,7 @@
     <div class="tab" data-view="perf">Performance</div>
     <div class="tab" data-view="unmatched">Contas sem vínculo</div>
     <div class="tab" data-view="plano">Plano de implementação</div>
+    <div class="tab" data-view="fluxo">Fluxo da reserva</div>
   </div>
 
   <div id="note" class="note"></div>
@@ -286,22 +349,47 @@ function accCell(d){
 }
 
 const PLAN=[
-  {t:'Live com Dealers Hyundai',when:'12/08',b:['Reforçar que o comunicado anterior foi insuficiente.','Apresentar o fluxo correto e esclarecer dúvidas.','Aproveitar a iniciativa para estreitar a comunicação com cada grupo de Dealer.']},
-  {t:'Plano de validação com a Hyundai',b:['Montar, em conjunto com a Hyundai, um plano para validar o fluxo com:',['Mercado Livre — ML','Mercado Pago — MP','Integrações de cada grupo de Dealer'],'Definir responsáveis, cronograma e critérios de aceite.']},
-  {t:'Devolução do pagamento',when:'segunda-feira',b:['Reunir com o time da agência que possui acesso à conta.','Realizar a devolução do pagamento do Lucas.']},
-  {t:'Investigação de IT — Igor De Andrade',b:['Identificar a causa-raiz da alteração na configuração do sistema.','Entender por que o valor voltou a ser direcionado para a Marca, em vez dos concessionários.','Criar plano de ação baseado na causa real do problema <span class="tl-tag">sugestões</span>',['Controle e aprovação de alterações','Registro de logs e auditoria','Alertas para mudanças críticas','Testes de regressão','Monitoramento contínuo']]},
-  {t:'Ajustes na integração com a Caminho',b:['Validar com a Caminho os ajustes necessários na integração.','Garantir que as informações de Lead com Reserva cheguem corretamente ao vendedor.']},
-  {t:'Trava de débitos',b:['Incluir trava de débitos para não ocorrer débitos da conta de nenhuma origem.']},
-  {t:'Treinamento do time financeiro da Caminho',b:['Treinar o time sobre:',['Conciliação de pagamentos','Identificação de divergências','Processo de devolução do pagamento da reserva']]},
-  {t:'Nova rodada de testes com a Caminho',b:['Realizar testes completos do fluxo:',['Lead com Reserva','Pagamento','Repasse ao concessionário','Conciliação','Devolução','Integração com vendedor'],'Registrar evidências, pendências e obter o aceite das áreas envolvidas.']}
+  {t:'Live com Dealers Hyundai',when:'12/08',start:'2026-08-12',end:'2026-08-12',status:'done',b:['Reforçar que o comunicado anterior foi insuficiente.','Apresentar o fluxo correto e esclarecer dúvidas.','Aproveitar a iniciativa para estreitar a comunicação com cada grupo de Dealer.']},
+  {t:'Plano de validação com a Hyundai',start:'2026-08-18',end:'2026-08-27',status:'plan',b:['Montar, em conjunto com a Hyundai, um plano para validar o fluxo com:',['Mercado Livre — ML','Mercado Pago — MP','Integrações de cada grupo de Dealer'],'Definir responsáveis, cronograma e critérios de aceite.']},
+  {t:'Devolução do pagamento',when:'segunda-feira',start:'2026-08-11',end:'2026-08-11',status:'done',b:['Reunir com o time da agência que possui acesso à conta.','Realizar a devolução do pagamento do Lucas.']},
+  {t:'Investigação de IT — Igor De Andrade',start:'2026-08-14',end:'2026-08-22',status:'plan',b:['Identificar a causa-raiz da alteração na configuração do sistema.','Entender por que o valor voltou a ser direcionado para a Marca, em vez dos concessionários.','Criar plano de ação baseado na causa real do problema <span class="tl-tag">sugestões</span>',['Controle e aprovação de alterações','Registro de logs e auditoria','Alertas para mudanças críticas','Testes de regressão','Monitoramento contínuo']]},
+  {t:'Ajustes na integração com a Caminho',start:'2026-08-13',end:'2026-08-15',status:'done',b:['Validar com a Caminho os ajustes necessários na integração.','Garantir que as informações de Lead com Reserva cheguem corretamente ao vendedor.']},
+  {t:'Trava de débitos',start:'2026-08-18',end:'2026-08-20',status:'plan',b:['Incluir trava de débitos para não ocorrer débitos da conta de nenhuma origem.']},
+  {t:'Treinamento do time financeiro da Caminho',start:'2026-08-25',end:'2026-08-27',status:'plan',b:['Treinar o time sobre:',['Conciliação de pagamentos','Identificação de divergências','Processo de devolução do pagamento da reserva']]},
+  {t:'Nova rodada de testes com a Caminho',start:'2026-08-28',end:'2026-09-03',status:'plan',b:['Realizar testes completos do fluxo:',['Lead com Reserva','Pagamento','Repasse ao concessionário','Conciliação','Devolução','Integração com vendedor'],'Registrar evidências, pendências e obter o aceite das áreas envolvidas.']}
 ];
+const G_START=new Date('2026-08-11T00:00:00'), G_END=new Date('2026-09-05T00:00:00'), G_TODAY=new Date('2026-08-14T00:00:00');
+function gpct(d){const dt=(d instanceof Date)?d:new Date(d+'T00:00:00');return Math.max(0,Math.min(100,((dt-G_START)/(G_END-G_START))*100));}
+function fmtBR(s){const p=s.split('-');return p[2]+'/'+p[1];}
 function renderPlan(){
   const li=x=>Array.isArray(x)?('<ul>'+x.map(y=>'<li>'+y+'</li>').join('')+'</ul>'):('<li>'+x+'</li>');
-  const items=PLAN.map((p,i)=>`<div class="tl-item"><div class="tl-dot">${i+1}</div>
-    <div class="tl-card"><div class="tl-head"><span class="tl-title">${p.t}</span>${p.when?'<span class="tl-when">'+p.when+'</span>':''}</div>
+  const axisDates=['2026-08-11','2026-08-18','2026-08-25','2026-09-01','2026-09-05'];
+  const axis=axisDates.map(d=>`<span style="left:${gpct(d)}%">${fmtBR(d)}</span>`).join('')
+    +`<span class="hj" style="left:${gpct(G_TODAY)}%">▲ hoje</span>`;
+  const rows=PLAN.map((p,i)=>{
+    const l=gpct(p.start), endInc=new Date(new Date(p.end+'T00:00:00').getTime()+864e5);
+    const w=Math.max(gpct(endInc)-l,3.5);
+    const range=p.start===p.end?fmtBR(p.start):fmtBR(p.start)+'–'+fmtBR(p.end);
+    const lbl=p.status==='done'?'✓':(i+1);
+    return `<div class="g-row">
+      <div class="g-lab ${p.status}"><span class="gi">${lbl}</span>${p.t}</div>
+      <div class="g-track"><div class="g-hoje" style="left:${gpct(G_TODAY)}%"></div>
+        <div class="g-bar ${p.status}" style="left:${l}%;width:${w}%" title="${p.t} · ${range}">${p.status==='done'?'✓ ':''}${range}</div></div>
+    </div>`;}).join('');
+  const cards=PLAN.map((p,i)=>`<div class="tl-item"><div class="tl-dot" style="${p.status==='done'?'background:var(--ok)':''}">${p.status==='done'?'✓':(i+1)}</div>
+    <div class="tl-card"><div class="tl-head"><span class="tl-title">${p.t}</span>${p.when?'<span class="tl-when">'+p.when+'</span>':''}<span class="tl-badge ${p.status}">${p.status==='done'?'Realizado':'Planejado'}</span></div>
     <ul>${p.b.map(li).join('')}</ul></div></div>`).join('');
-  el('panel').innerHTML=`<div class="tl">${items}</div>
-    <div class="tl-result"><b>Resultado esperado.</b> Garantir a correção do fluxo financeiro e de integração, validar a operação com todos os grupos de Dealers e implementar controles que evitem a recorrência do problema.</div>`;
+  el('panel').innerHTML=`<div class="gantt">
+    <div class="g-legend">
+      <span class="lg"><span class="g-sw" style="background:linear-gradient(90deg,var(--ok),#2bb673)"></span> Realizado</span>
+      <span class="lg"><span class="g-sw" style="background:linear-gradient(90deg,var(--hy),var(--hy2))"></span> Planejado</span>
+      <span class="lg"><span class="g-sw" style="background:var(--bad);width:3px"></span> Hoje (14/08)</span>
+    </div>
+    <div class="g-row"><div class="g-lab" style="font-weight:700;color:var(--muted);font-size:11px">CRONOGRAMA (Ago–Set/2026)</div><div class="g-axis">${axis}</div></div>
+    ${rows}
+  </div>
+  <div class="tl" style="padding-top:6px">${cards}</div>
+  <div class="tl-result"><b>Resultado esperado.</b> Garantir a correção do fluxo financeiro e de integração, validar a operação com todos os grupos de Dealers e implementar controles que evitem a recorrência do problema.</div>`;
 }
 
 // ---------- KYC pendências + modal ----------
@@ -357,9 +445,65 @@ function renderKycView(){
   el('panel').innerHTML=rows.length?`<table><thead>${head}</thead><tbody>${body}</tbody></table>`:'<div class="empty">Nenhuma pendência de KYC.</div>';
 }
 
+function renderFlow(){
+  const nd=(n,t,d,cls,rule)=>`<div class="fl-node ${cls||''}"><div class="num">${n}</div><div class="tt">${t}</div>${d?'<div class="ds">'+d+(rule?' <span class="rule">'+rule+'</span>':'')+'</div>':''}</div>`;
+  const cn='<div class="fl-conn"></div>';
+  const dec=(q,yl,yd,nl,nd2)=>`<div class="fl-dec"><div class="q">${q}</div><div class="fl-br"><div class="fl-b yes"><div class="lbl">${yl}</div><div class="ds">${yd}</div></div><div class="fl-b no"><div class="lbl">${nl}</div><div class="ds">${nd2}</div></div></div></div>`;
+  const buyer=[
+    '<div class="fl-c"><span class="fl-pill start">● Início — página do veículo 0km</span></div>',
+    nd(1,'Clica no botão “Reservar”','Início do fluxo de reserva na página do modelo.'),
+    nd(2,'Configura o veículo e vê o valor da reserva','Versão e cor; valor da reserva e resumo (ex.: R$ 1.000,00).'),
+    nd(3,'Escolhe a concessionária','Só aparecem as habilitadas para reserva.','','Regra: mais próxima do CEP no topo'),
+    nd(4,'Confirma a reserva','Com a loja selecionada, segue para o pagamento.'),
+    nd(5,'Paga a reserva via Mercado Pago','Checkout MP. O valor cai direto na conta MP da concessionária.','pay'),
+    dec('O comprador efetua o pagamento?','✓ Sim','Reserva confirmada — segue o fluxo.','✗ Não paga','Boleto expira (mesmo prazo do Click to Buy). Reserva não efetivada.'),
+    nd(6,'Recebe e-mail de confirmação','Com informações e dados importantes da concessionária.','mail'),
+    nd(7,'Aguarda contato da concessionária','Negociação do valor restante ocorre direto com a loja.'),
+    dec('A negociação saiu como o comprador esperava?','✓ Sim','Segue com a compra (fora do escopo da reserva).','✗ Não','Comunica à concessionária a desistência.'),
+    nd(8,'Recebe a devolução da reserva','Reembolso pelo Mercado Pago, proporcional ao valor devolvido.'),
+    nd(9,'Recebe comprovante + comunicação oficial','Confirmação formal da devolução.','mail'),
+    '<div class="fl-c"><span class="fl-pill endr">■ Fim — reserva devolvida</span></div>'
+  ];
+  const dealer=[
+    '<div class="fl-c"><span class="fl-pill start">● Concessionário habilitado (4 pré-requisitos ok)</span></div>',
+    nd(1,'Recebe o lead protocolado (lead com reserva)','Com os dados do comprador; a loja vê que é um lead com reserva.'),
+    nd(2,'Verifica o pagamento no Mercado Pago','O valor já caiu na conta MP; confere pagamento e status.','pay'),
+    nd(3,'Contata o comprador e conduz a negociação','Negociação do valor restante ocorre direto com o cliente.'),
+    dec('O cliente seguiu com a compra?','✓ Sim','Finaliza a venda (fora do escopo da reserva).','✗ Não — desistência','Inicia a devolução no Mercado Pago.'),
+    '<div class="fl-refund">'
+      +nd(4,'Abre a venda em “Atividade” no Mercado Pago','Acessa a operação da reserva na própria conta MP.')+cn
+      +nd(5,'Em “Acciones relacionadas”, clica “Devolver dinero”','No detalhe da operação, inicia a devolução.')+cn
+      +nd(6,'Informa o valor e confirma a devolução','Reembolso proporcional ao valor devolvido ao cliente.')+cn
+      +nd(7,'Baixa o comprovante de devolução','')+cn
+      +nd(8,'Comunica oficialmente o comprador','Informa a devolução e envia o comprovante.','mail')
+    +'</div>',
+    '<div class="fl-c"><span class="fl-pill endr">■ Fim — devolução concluída</span></div>'
+  ];
+  const join=arr=>arr.join(cn);
+  el('panel').innerHTML=`<div class="fl-wrap">
+    <div class="fl-gate"><h3>Pré-requisitos do Dealer — habilitação para reserva</h3>
+      <div class="fl-req">
+        <div class="fl-rq"><div class="n">1</div><b>Conta no Mercado Livre</b><span>Conta ativa no ML.</span></div>
+        <div class="fl-rq"><div class="n">2</div><b>KYC validado</b><span>Validação completa ML + Mercado Pago.</span></div>
+        <div class="fl-rq"><div class="n">3</div><b>Token Blau.dev ativo</b><span>Token ativo (não expirado).</span></div>
+        <div class="fl-rq"><div class="n">4</div><b>Cadastrado no Backoffice</b><span>Dealer cadastrado no sistema.</span></div>
+      </div>
+      <div class="eqline">▼ Só concessionárias habilitadas (Token ativo + KYC em dia) aparecem na reserva. A mais próxima do CEP vem no topo, mas o comprador pode escolher outra.</div>
+    </div>
+    <div class="fl-cols">
+      <div class="fl-lane buyer"><div class="fl-lh"><div class="ico">🛒</div><div><div class="tt">Visão Comprador</div><div class="ds">Jornada da reserva</div></div></div><div class="fl-body">${join(buyer)}</div></div>
+      <div class="fl-lane dealer"><div class="fl-lh"><div class="ico">🏢</div><div><div class="tt">Visão Dealer</div><div class="ds">Operação na concessionária</div></div></div><div class="fl-body">${join(dealer)}</div></div>
+    </div>
+  </div>`;
+}
+
 function render(){
-  const isPlan=view==='plano', isKyc=view==='kyc';
-  el('toolbar').style.display=(isPlan||isKyc)?'none':'flex';
+  const isPlan=view==='plano', isKyc=view==='kyc', isFlow=view==='fluxo';
+  el('toolbar').style.display=(isPlan||isKyc||isFlow)?'none':'flex';
+  if(isFlow){
+    el('note').innerHTML='<b>Fluxo da reserva</b> — processo e operacional das duas pontas (comprador e dealer). Fonte: deck “HUB 0KM — Geração de Lead e Reserva”.';
+    el('count').textContent=''; renderFlow(); return;
+  }
   if(isKyc){
     el('note').innerHTML='<b>KYC pendências</b> — dealers com KYC challenged (não compliant) e o que falta em cada um. Clique em <b>Ver pendências</b> para abrir o detalhe.';
     renderKycView(); return;
