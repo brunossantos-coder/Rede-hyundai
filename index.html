@@ -115,6 +115,12 @@
   .g-status.done{background:#e6f6ee;color:var(--ok)} .g-status.plan{background:#eef4fb;color:var(--hy)}
   .tl-badge{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;padding:2px 8px;border-radius:6px}
   .tl-badge.done{background:#e6f6ee;color:var(--ok)} .tl-badge.plan{background:#eef4fb;color:var(--hy)}
+  .tl-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;background:var(--hy);color:#fff;
+    padding:3px 10px;border-radius:7px;text-decoration:none}
+  .tl-link:hover{background:#00224a}
+  .g-link{font-size:10px;font-weight:700;color:var(--hy2);text-decoration:none;margin-left:6px}
+  .g-link:hover{text-decoration:underline}
+  .tl-card a{color:var(--hy2)}
   /* modal KYC */
   .modal-ov{position:fixed;inset:0;background:rgba(6,20,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .modal-ov.show{display:flex}
@@ -172,6 +178,48 @@
   .fl-b .lbl{font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
   .fl-b.yes .lbl{color:var(--ok)} .fl-b.no .lbl{color:var(--bad)} .fl-b .ds{color:var(--muted);font-size:11px}
   .fl-refund .fl-node{background:#fdf6f0;border-color:#f0d9c4} .fl-refund .fl-node .num{background:var(--bad)}
+  /* gestão por grupos */
+  .gp-wrap{padding:20px 22px}
+  .gp-check{background:#f7fafd;border:1px solid var(--line);border-left:5px solid var(--hy);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+  .gp-check h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--hy);margin-bottom:12px}
+  .gp-check .ds{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+  .gp-items{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+  @media(max-width:820px){.gp-items{grid-template-columns:1fr}}
+  .gp-item{display:flex;gap:9px;align-items:flex-start;font-size:12.6px;padding:5px 0}
+  .gp-item .ix{width:20px;height:20px;border-radius:50%;background:var(--hy);color:#fff;font-size:10.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .gp-item.auto .ix{background:var(--hy2)}
+  .gp-item b{display:block}
+  .gp-item span.sub{color:var(--muted);font-size:11px}
+
+  .gp-order-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .gp-order-h h3{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--hy)}
+  .gp-order-h .cnt{font-size:11.5px;color:var(--muted)}
+
+  .gp-card{border:1px solid var(--line);border-radius:13px;margin-bottom:12px;overflow:hidden;background:#fff}
+  .gp-head{display:flex;align-items:center;gap:13px;padding:13px 16px;cursor:pointer;user-select:none}
+  .gp-head:hover{background:#f9fbfe}
+  .gp-rank{width:30px;height:30px;border-radius:50%;background:var(--hy);color:#fff;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .gp-name{font-weight:800;font-size:14.5px;color:var(--hy)}
+  .gp-sub{font-size:11.5px;color:var(--muted)}
+  .gp-stats{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .gp-stat{font-size:10.8px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .gp-stat.g-ok{background:#e6f6ee;color:var(--ok)} .gp-stat.g-warn{background:#fdf3e0;color:var(--warn)} .gp-stat.g-bad{background:#fdeaea;color:var(--bad)}
+  .gp-chev{font-size:13px;color:var(--muted);transition:transform .15s;flex:none}
+  .gp-card.open .gp-chev{transform:rotate(90deg)}
+  .gp-body{display:none;padding:0 16px 16px}
+  .gp-card.open .gp-body{display:block}
+  .gp-sec-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);margin:12px 0 6px}
+  .gp-manual{display:flex;flex-direction:column;gap:5px}
+  .gp-mrow{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:6px 10px;border-radius:8px;background:#fbfdff;border:1px solid var(--line)}
+  .gp-mrow input{width:16px;height:16px;accent-color:var(--ok);cursor:pointer;flex:none}
+  .gp-mrow.checked{background:#eafaf0;border-color:#bfe6cf;text-decoration:line-through;color:var(--muted)}
+  .gp-mrow a{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--hy2);text-decoration:none;white-space:nowrap}
+  .gp-dtable{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  .gp-dtable th{text-align:left;padding:6px 8px;font-size:10.3px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+  .gp-dtable td{padding:6px 8px;border-bottom:1px solid #f0f3f7}
+  .gp-progress{font-size:11px;color:var(--muted);margin-top:8px}
   footer{margin-top:26px;font-size:11px;color:var(--muted);text-align:center}
   @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
@@ -199,6 +247,7 @@
     <div class="tab" data-view="unmatched">Contas sem vínculo</div>
     <div class="tab" data-view="plano">Plano de implementação</div>
     <div class="tab" data-view="fluxo">Fluxo da reserva</div>
+    <div class="tab" data-view="grupos">Gestão por grupos</div>
   </div>
 
   <div id="note" class="note"></div>
@@ -354,7 +403,7 @@ const PLAN=[
   {t:'Devolução do pagamento',when:'segunda-feira',start:'2026-08-11',end:'2026-08-11',status:'done',b:['Reunir com o time da agência que possui acesso à conta.','Realizar a devolução do pagamento do Lucas.']},
   {t:'Investigação de IT — Igor De Andrade',start:'2026-08-14',end:'2026-08-22',status:'plan',b:['Identificar a causa-raiz da alteração na configuração do sistema.','Entender por que o valor voltou a ser direcionado para a Marca, em vez dos concessionários.','Criar plano de ação baseado na causa real do problema <span class="tl-tag">sugestões</span>',['Controle e aprovação de alterações','Registro de logs e auditoria','Alertas para mudanças críticas','Testes de regressão','Monitoramento contínuo']]},
   {t:'Ajustes na integração com a Caminho',start:'2026-08-13',end:'2026-08-15',status:'done',b:['Validar com a Caminho os ajustes necessários na integração.','Garantir que as informações de Lead com Reserva cheguem corretamente ao vendedor.']},
-  {t:'Trava de débitos',start:'2026-08-18',end:'2026-08-20',status:'plan',b:['Incluir trava de débitos para não ocorrer débitos da conta de nenhuma origem.']},
+  {t:'Trava de débitos',start:'2026-08-18',end:'2026-08-20',status:'plan',link:'https://billing.adminml.com/exclusion',linkLabel:'Solicitar trava de débito nas contas',b:['Incluir trava de débitos para não ocorrer débitos da conta de nenhuma origem.','Solicitar a trava pelo Billing (exclusion): <a href="https://billing.adminml.com/exclusion" target="_blank" rel="noopener">billing.adminml.com/exclusion</a>.']},
   {t:'Treinamento do time financeiro da Caminho',start:'2026-08-25',end:'2026-08-27',status:'plan',b:['Treinar o time sobre:',['Conciliação de pagamentos','Identificação de divergências','Processo de devolução do pagamento da reserva']]},
   {t:'Nova rodada de testes com a Caminho',start:'2026-08-28',end:'2026-09-03',status:'plan',b:['Realizar testes completos do fluxo:',['Lead com Reserva','Pagamento','Repasse ao concessionário','Conciliação','Devolução','Integração com vendedor'],'Registrar evidências, pendências e obter o aceite das áreas envolvidas.']}
 ];
@@ -372,12 +421,12 @@ function renderPlan(){
     const range=p.start===p.end?fmtBR(p.start):fmtBR(p.start)+'–'+fmtBR(p.end);
     const lbl=p.status==='done'?'✓':(i+1);
     return `<div class="g-row">
-      <div class="g-lab ${p.status}"><span class="gi">${lbl}</span>${p.t}</div>
+      <div class="g-lab ${p.status}"><span class="gi">${lbl}</span>${p.t}${p.link?'<a class="g-link" href="'+p.link+'" target="_blank" rel="noopener">🔒 solicitar</a>':''}</div>
       <div class="g-track"><div class="g-hoje" style="left:${gpct(G_TODAY)}%"></div>
         <div class="g-bar ${p.status}" style="left:${l}%;width:${w}%" title="${p.t} · ${range}">${p.status==='done'?'✓ ':''}${range}</div></div>
     </div>`;}).join('');
   const cards=PLAN.map((p,i)=>`<div class="tl-item"><div class="tl-dot" style="${p.status==='done'?'background:var(--ok)':''}">${p.status==='done'?'✓':(i+1)}</div>
-    <div class="tl-card"><div class="tl-head"><span class="tl-title">${p.t}</span>${p.when?'<span class="tl-when">'+p.when+'</span>':''}<span class="tl-badge ${p.status}">${p.status==='done'?'Realizado':'Planejado'}</span></div>
+    <div class="tl-card"><div class="tl-head"><span class="tl-title">${p.t}</span>${p.when?'<span class="tl-when">'+p.when+'</span>':''}<span class="tl-badge ${p.status}">${p.status==='done'?'Realizado':'Planejado'}</span>${p.link?'<a class="tl-link" href="'+p.link+'" target="_blank" rel="noopener">🔒 '+p.linkLabel+'</a>':''}</div>
     <ul>${p.b.map(li).join('')}</ul></div></div>`).join('');
   el('panel').innerHTML=`<div class="gantt">
     <div class="g-legend">
@@ -497,9 +546,110 @@ function renderFlow(){
   </div>`;
 }
 
+// ---------- Gestão por grupos ----------
+const CHECKLIST=[
+  {t:'Conta dealer no Backoffice',auto:true},
+  {t:'Contas dealer com Token ativo',auto:true},
+  {t:'Conta dealer com KYC compliant',auto:true},
+  {t:'Validar se a identificação da reserva está chegando para o vendedor'},
+  {t:'Validar no Backoffice a configuração da marca para distribuir pagamento à concessionária'},
+  {t:'Incluir trava de débitos nas contas',link:'https://billing.adminml.com/exclusion',linkLabel:'Solicitar'},
+  {t:'Treinar o time financeiro no acesso, conciliação e devolução via MP'},
+  {t:'Realizar lead test com reserva de R$ 1,00'}
+];
+// Ordem: Caminho primeiro (piloto); em seguida os grupos com Backoffice + Token + KYC 100% em dia;
+// por último os grupos com pendências em alguma dessas 3 frentes.
+const GROUP_ORDER=[
+  {label:'Caminho',brand:'Caminho'},
+  {label:'Cordial',brand:'Cordial'},
+  {label:'Cycosa',brand:'Cycosa'},
+  {label:'GNC',brand:'Grande Coreia'},
+  {label:'Pateo',brand:'Pateo'},
+  {label:'Aikon',brand:'Aikon'},
+  {label:'Autoville',brand:'Autoville'},
+  {label:'Geração',brand:'Geração'},
+  {label:'Servopa',brand:'Servopa'}
+];
+const brandOf=n=>String(n).split(' - ')[0].trim();
+const GROUP_STATE={}; // manual checklist state, in-memory only
+function groupDealers(brand){return D.filter(d=>brandOf(d.name).toLowerCase()===brand.toLowerCase());}
+function groupStats(list){
+  const n=list.length||1;
+  const bo=list.filter(d=>d.inBackoffice).length;
+  const act=list.filter(d=>d.accounts.some(a=>a.token==='ACTIVE')).length;
+  const okKyc=list.filter(d=>d.accounts.some(a=>String(a.kyc_status).startsWith('OK'))).length;
+  return {bo,act,okKyc,total:list.length,
+    boCls:bo===list.length?'g-ok':(bo===0?'g-bad':'g-warn'),
+    actCls:act===list.length?'g-ok':(act===0?'g-bad':'g-warn'),
+    kycCls:okKyc===list.length?'g-ok':(okKyc===0?'g-bad':'g-warn')};
+}
+function renderGrupos(){
+  const chk=CHECKLIST.map((c,i)=>`<div class="gp-item ${c.auto?'auto':''}"><div class="ix">${i+1}</div>
+    <div><b>${esc(c.t)}</b>${c.auto?'<span class="sub">calculado automaticamente por dealer</span>':''}</div></div>`).join('');
+  const cards=GROUP_ORDER.map((g,gi)=>{
+    const list=groupDealers(g.brand), st=groupStats(list);
+    const gid='g'+gi;
+    const dealerRows=list.map(d=>{
+      const tk=d.accounts.some(a=>a.token==='ACTIVE')?'<span class="pill p-ok">Ativo</span>':(d.accounts.length?'<span class="pill p-bad">Expirado</span>':'<span class="pill p-gray">—</span>');
+      const ky=d.accounts.some(a=>String(a.kyc_status).startsWith('OK'))?'<span class="pill p-ok">Compliant</span>':(d.accounts.some(a=>String(a.kyc_status).indexOf('Challenged')>=0)?'<span class="pill p-bad">Challenged</span>':'<span class="pill p-gray">—</span>');
+      const bo=d.inBackoffice?'<span class="pill p-ok">Sim</span>':'<span class="pill p-bad">Falta cadastrar no Backoffice</span>';
+      return `<tr><td>${esc(d.name)}</td><td class="mono">${esc(d.sap)}</td><td>${bo}</td><td>${tk}</td><td>${ky}</td></tr>`;
+    }).join('');
+    const manual=CHECKLIST.map((c,i)=>{
+      if(c.auto)return '';
+      const key=gid+'_'+i; const checked=GROUP_STATE[key];
+      return `<div class="gp-mrow ${checked?'checked':''}"><input type="checkbox" data-gkey="${key}" ${checked?'checked':''}>
+        <span>${i+1}. ${esc(c.t)}</span>${c.link?'<a href="'+c.link+'" target="_blank" rel="noopener">🔒 '+c.linkLabel+'</a>':''}</div>`;
+    }).join('');
+    const doneManual=CHECKLIST.filter((c,i)=>!c.auto&&GROUP_STATE[gid+'_'+i]).length;
+    const totalManual=CHECKLIST.filter(c=>!c.auto).length;
+    return `<div class="gp-card" id="card_${gid}" data-gid="${gid}">
+      <div class="gp-head" data-toggle="${gid}">
+        <div class="gp-rank">${gi+1}</div>
+        <div><div class="gp-name">${esc(g.label)}</div><div class="gp-sub">${list.length} dealer(s)</div></div>
+        <div class="gp-stats">
+          <span class="gp-stat ${st.boCls}">Backoffice ${st.bo}/${st.total}</span>
+          <span class="gp-stat ${st.actCls}">Token ${st.act}/${st.total}</span>
+          <span class="gp-stat ${st.kycCls}">KYC ${st.okKyc}/${st.total}</span>
+          <span class="gp-stat ${doneManual===totalManual?'g-ok':'g-warn'}">Checklist ${doneManual}/${totalManual}</span>
+        </div>
+        <div class="gp-chev">▶</div>
+      </div>
+      <div class="gp-body">
+        <div class="gp-sec-t">Dealers do grupo</div>
+        <table class="gp-dtable"><thead><tr><th>Dealer</th><th>SAP</th><th>Backoffice</th><th>Token</th><th>KYC</th></tr></thead><tbody>${dealerRows}</tbody></table>
+        <div class="gp-sec-t">Checklist de validação (itens 4–8)</div>
+        <div class="gp-manual">${manual}</div>
+      </div>
+    </div>`;
+  }).join('');
+  el('panel').innerHTML=`<div class="gp-wrap">
+    <div class="gp-check">
+      <h3>Checklist de validação — pré-implementação</h3>
+      <div class="ds">Itens 1–3 são calculados automaticamente a partir das bases do painel; itens 4–8 são marcados manualmente por grupo, abaixo.</div>
+      <div class="gp-items">${chk}</div>
+    </div>
+    <div class="gp-order-h"><h3>Ordem de implementação por grupo</h3><span class="cnt">${GROUP_ORDER.length} grupos priorizados</span></div>
+    ${cards}
+  </div>`;
+  el('panel').querySelectorAll('[data-toggle]').forEach(h=>h.onclick=()=>{
+    document.getElementById('card_'+h.dataset.toggle).classList.toggle('open');
+  });
+  el('panel').querySelectorAll('input[data-gkey]').forEach(cb=>cb.onchange=()=>{
+    GROUP_STATE[cb.dataset.gkey]=cb.checked;
+    const openIds=[...el('panel').querySelectorAll('.gp-card.open')].map(c=>c.dataset.gid);
+    renderGrupos();
+    openIds.forEach(id=>{const c=document.getElementById('card_'+id); if(c)c.classList.add('open');});
+  });
+}
+
 function render(){
-  const isPlan=view==='plano', isKyc=view==='kyc', isFlow=view==='fluxo';
-  el('toolbar').style.display=(isPlan||isKyc||isFlow)?'none':'flex';
+  const isPlan=view==='plano', isKyc=view==='kyc', isFlow=view==='fluxo', isGrupos=view==='grupos';
+  el('toolbar').style.display=(isPlan||isKyc||isFlow||isGrupos)?'none':'flex';
+  if(isGrupos){
+    el('note').innerHTML='<b>Gestão por grupos</b> — checklist de validação e ordem de implementação por bandeira de dealer. Clique em um grupo para ver os dealers e marcar o checklist.';
+    el('count').textContent=''; renderGrupos(); return;
+  }
   if(isFlow){
     el('note').innerHTML='<b>Fluxo da reserva</b> — processo e operacional das duas pontas (comprador e dealer). Fonte: deck “HUB 0KM — Geração de Lead e Reserva”.';
     el('count').textContent=''; renderFlow(); return;
